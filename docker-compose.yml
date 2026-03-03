@@ -1,0 +1,22 @@
+services:
+  wallet-service:
+    container_name: go_wallet_service
+    build: .
+    ports:
+      - "8000:8000"
+    volumes:
+      - ./config.json:/app/config.json:ro
+    environment:
+      CONFIG_PATH: /app/config.json
+    restart: unless-stopped
+    networks:
+      - gates-laravel_laravel
+    healthcheck:
+      test: ["CMD-SHELL", "wget -qO- http://localhost:8000/health || exit 1"]
+      interval: 10s
+      timeout: 5s
+      retries: 3
+      start_period: 5s
+networks:
+  gates-laravel_laravel:
+    external: true
